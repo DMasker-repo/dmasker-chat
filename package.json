@@ -1,0 +1,72 @@
+{
+  "name": "dmasker-guard",
+  "displayName": "DMasker PII Guard",
+  "description": "Deterministically masks PII before sending prompts or files to LLMs and rehydrates responses.",
+  "version": "1.0.0",
+  "publisher": "dmasker",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/DMasker-repo/dmasker-chat.git"
+  },
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "AI",
+    "Other"
+  ],
+  "icon": "media/dmasker-icon.png",
+  "activationEvents": [],
+  "main": "./out/extension.js",
+  "scripts": {
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run compile",
+    "package": "vsce package"
+  },
+  "contributes": {
+    "chatParticipants": [
+      {
+        "id": "dmasker.guard",
+        "name": "dmasker",
+        "fullName": "DMasker Safe Chat",
+        "description": "Masks PII deterministically before LLM calls and restores real values in replies.",
+        "isSticky": true
+      }
+    ],
+    "commands": [
+      {
+        "command": "dmasker.clearVault",
+        "title": "DMasker: Clear Session PII Vault"
+      },
+      {
+        "command": "dmasker.rotateSalt",
+        "title": "DMasker: Rotate Session Salt & Clear Vault"
+      }
+    ],
+    "configuration": {
+      "title": "DMasker PII Guard",
+      "properties": {
+        "dmasker.dateShiftDays": {
+          "type": "integer",
+          "default": 1095,
+          "minimum": 0,
+          "maximum": 3650,
+          "description": "Maximum day offset (up to 3 years = 1095 days) used for deterministic date shifting."
+        },
+        "dmasker.showMaskSummary": {
+          "type": "boolean",
+          "default": true,
+          "description": "Show a compact summary of masked and rehydrated PII tokens in chat responses."
+        }
+      }
+    }
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/vscode": "^1.95.0",
+    "@vscode/vsce": "^3.0.0",
+    "typescript": "^5.6.0"
+  }
+}
