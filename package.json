@@ -3,7 +3,7 @@
   "displayName": "DMasker PII Guard",
   "description": "Deterministically masks PII before sending prompts or files to LLMs and rehydrates responses.",
   "version": "1.0.0",
-  "publisher": "dmasker",
+  "publisher": "DMaskerChat",
   "license": "MIT",
   "repository": {
     "type": "git",
